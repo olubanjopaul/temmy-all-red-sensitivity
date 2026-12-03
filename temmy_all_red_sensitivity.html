@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>TEMMY ALL RED SENSITIVITY</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--red:#ff3038;--red2:#b50018;--text:#f5f5f5;--muted:#aaa;--line:#303030}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#321014 0,#090909 42%);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
+header{padding:26px 16px 18px;text-align:center;border-bottom:1px solid #381318}
+.logo{font-weight:1000;letter-spacing:1px;font-size:clamp(25px,6vw,42px);line-height:1.1}.logo span{color:var(--red)}header p{color:var(--muted);margin:10px 0 0}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;justify-content:center;position:sticky;top:0;background:#090909ed;z-index:5;border-bottom:1px solid var(--line)}
+button,.tab{border:1px solid #4a2427;background:#211416;color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+button.primary{background:linear-gradient(135deg,#ff3d45,#a80018);border:0}button:hover{filter:brightness(1.15)}
+main{max-width:1000px;margin:auto;padding:18px 14px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 28px #0005;margin-bottom:14px}
+h2{font-size:20px;margin:0 0 12px}h3{margin:0 0 8px;color:#ff6268}
+label{display:block;color:#ddd;font-weight:650;margin:12px 0 6px}input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #444;background:#090909;color:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.values{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.value{background:#090909;border:1px solid #3b2527;border-radius:10px;padding:12px}.value b{display:block;color:#ff6268;font-size:12px}.value strong{font-size:24px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#3b1015;color:#ff8b90;font-size:12px;font-weight:800}
+ul{padding-left:20px;color:#ddd}footer{text-align:center;color:#888;padding:25px 12px;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:16px;z-index:10}.modal .card{width:min(440px,100%);margin:0}
+.notice{border-left:3px solid var(--red);padding:10px 12px;background:#241214;color:#ddd;border-radius:5px;font-size:13px}
+@media(max-width:520px){nav{justify-content:flex-start}.row{grid-template-columns:1fr}.values{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TEMMY <span>ALL RED</span><br>SENSITIVITY</div>
+  <p>Find a sensitivity starting point that fits your device and play style.</p>
+  <div style="margin-top:12px"><span class="pill">FREE FIRE COMMUNITY TOOL</span></div>
+</header>
+<nav>
+  <button onclick="showSection('generator')">Generator</button>
+  <button onclick="showSection('hud')">HUD & Tips</button>
+  <button onclick="showSection('account')">My Account</button>
+  <button onclick="showSection('premium')">Premium</button>
+</nav>
+<main>
+<section id="generator">
+ <div class="grid">
+  <div class="card">
+   <h2>🎯 Sensitivity generator</h2>
+   <div class="row">
+    <div><label for="brand">Phone brand</label><select id="brand"><option>Infinix</option><option>Tecno</option><option>Samsung</option><option>Redmi / Xiaomi</option><option>iPhone</option><option>Other</option></select></div>
+    <div><label for="model">Phone model</label><input id="model" placeholder="e.g. Note 8i"></div>
+   </div>
+   <div class="row">
+    <div><label for="ram">RAM</label><select id="ram"><option>2 GB</option><option selected>3 GB</option><option>4 GB</option><option>6 GB</option><option>8 GB+</option></select></div>
+    <div><label for="dpi">DPI (optional)</label><input id="dpi" type="number" min="100" max="1000" placeholder="e.g. 392"></div>
+   </div>
+   <label for="style">Play style</label><select id="style"><option value="balanced">Balanced taps</option><option value="low">Low sensitivity</option><option value="fast">Fast drag / one-tap</option></select>
+   <label for="guns">Main gun</label><select id="guns"><option>All tapping guns</option><option>Desert Eagle</option><option>M1887</option><option>Woodpecker</option><option>AC80</option><option>UMP</option><option>M500</option></select>
+   <div class="actions"><button class="primary" onclick="generate()">Generate my sensitivity</button><button onclick="randomize()">Random setup</button></div>
+   <p class="muted">These are suggested starting values, not guaranteed headshots. Adjust gradually in Training mode.</p>
+  </div>
+  <div class="card">
+   <h2>🔥 Your settings</h2><div id="result"><p class="muted">Choose your device and tap Generate.</p></div>
+   <div class="actions"><button onclick="copySettings()">Copy settings</button><button onclick="saveSettings()">Save settings</button><button onclick="resetSettings()">Reset</button><button onclick="shareSettings()">Share</button></div>
+   <p id="status" class="muted" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+<section id="hud" class="hidden">
+ <div class="grid">
+  <div class="card"><h2>🎮 HUD setup checklist</h2>
+   <ul><li>Place the fire button where your thumb can reach comfortably.</li><li>Keep the aim and movement controls easy to reach without covering each other.</li><li>Try a 2-finger or 3-finger layout and keep it consistent.</li><li>Make small changes, then test them in Training mode.</li></ul>
+   <div class="notice">HUD placement depends on screen size and hand comfort. This page does not create or import an official in-game HUD code.</div>
+  </div>
+  <div class="card"><h2>💡 Headshot practice tips</h2>
+   <ul><li>Practice short, controlled upward drags.</li><li>Keep your crosshair around upper-body level before firing.</li><li>Try one gun at a time so you can learn its feel.</li><li>If aim passes over the target, lower sensitivity slightly; if it feels slow, raise it slightly.</li></ul>
+  </div>
+ </div>
+</section>
+<section id="account" class="hidden">
+ <div class="card"><h2>👤 My account</h2><div id="accountState"><p>You are browsing as a guest.</p><button class="primary" onclick="openAuth('register')">Create account</button> <button onclick="openAuth('login')">Log in</button></div>
+ <p class="muted">This starter version stores demo account details only in this browser. Do not use a real password here.</p></div>
+</section>
+<section id="premium" class="hidden">
+ <div class="card"><h2>👑 TEMMY Premium</h2><p>Premium area preview</p>
+ <ul><li>Save multiple device profiles</li><li>Extra sensitivity presets</li><li>Personal setup notes</li><li>Priority access to new features</li></ul>
+ <div class="notice">Membership and payment are demo-only in this starter website. No money is collected and no real subscription is created.</div>
+ <div class="actions"><button class="primary" onclick="demoPremium()">Preview premium access</button><button onclick="showSection('account')">Create account / Log in</button></div><p id="premiumStatus" class="muted"></p>
+ </div>
+</section>
+</main>
+<footer>© <span id="year"></span> TEMMY ALL RED SENSITIVITY · Fan-made community tool, not affiliated with Garena.</footer>
+
+<div id="authModal" class="modal hidden">
+ <div class="card">
+  <h2 id="authTitle">Create account</h2>
+  <label for="username">Username</label><input id="username" autocomplete="username" placeholder="Choose a username">
+  <label for="password">Demo password</label><input id="password" type="password" autocomplete="new-password" placeholder="For this browser demo only">
+  <div class="actions"><button class="primary" onclick="submitAuth()">Continue</button><button onclick="closeAuth()">Cancel</button></div>
+  <p id="authMessage" class="muted"></p>
+  <p class="muted">Demo only: account data stays in this browser and is not secure. Do not enter a password you use elsewhere.</p>
+ </div>
+</div>
+<script>
+let current={};
+let authMode='register';
+const base={balanced:[94,88,82,76,50,65],low:[78,72,68,62,40,55],fast:[100,95,90,85,60,75]};
+const labels=['General','Red Dot','2X Scope','4X Scope','Sniper Scope','Free Look'];
+function showSection(id){['generator','hud','account','premium'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function generate(){
+ const style=document.getElementById('style').value, vals=base[style].slice();
+ const ram=parseInt(document.getElementById('ram').value)||3;
+ const dpi=parseInt(document.getElementById('dpi').value);
+ // A small deterministic adjustment only; DPI is optional and does not guarantee better aim.
+ const tweak=ram<=2?-3:ram>=6?2:0;
+ current={brand:document.getElementById('brand').value,model:document.getElementById('model').value||'Not specified',ram:document.getElementById('ram').value,dpi:dpi||'Not specified',style:style,gun:document.getElementById('guns').value,values:vals.map(v=>Math.max(40,Math.min(100,v+tweak)))};
+ render();
+}
+function render(){
+ const box=document.getElementById('result');
+ box.innerHTML='<p class="muted">'+esc(current.brand)+' '+esc(current.model)+' · '+esc(current.ram)+' · '+esc(current.gun)+'</p><div class="values">'+current.values.map((v,i)=>'<div class="value"><b>'+labels[i]+'</b><strong>'+v+'</strong></div>').join('')+'</div><p class="muted">DPI: '+esc(String(current.dpi))+' · Style: '+esc(current.style)+'</p>';
+}
+function randomize(){document.getElementById('style').value=['balanced','low','fast'][Math.floor(Math.random()*3)];generate();setStatus('A random starting preset was generated.');}
+function copySettings(){if(!current.values){setStatus('Generate settings first.');return;}const t=labels.map((l,i)=>l+': '+current.values[i]).join('\\n');navigator.clipboard?.writeText(t).then(()=>setStatus('Settings copied!')).catch(()=>setStatus(t));}
+function saveSettings(){if(!current.values){setStatus('Generate settings first.');return;}localStorage.setItem('temmySaved',JSON.stringify(current));setStatus('Settings saved on this device.');}
+function resetSettings(){current={};document.getElementById('result').innerHTML='<p class="muted">Choose your device and tap Generate.</p>';setStatus('');}
+function shareSettings(){if(!current.values){setStatus('Generate settings first.');return;}const textToShare='TEMMY ALL RED SENSITIVITY\\n'+labels.map((l,i)=>l+': '+current.values[i]).join('\\n');if(navigator.share)navigator.share({title:'My TEMMY sensitivity',text:textToShare});else copySettings();}
+function setStatus(s){document.getElementById('status').textContent=s;}
+function openAuth(mode){authMode=mode;document.getElementById('authTitle').textContent=mode==='register'?'Create account':'Log in';document.getElementById('authMessage').textContent='';document.getElementById('authModal').classList.remove('hidden');}
+function closeAuth(){document.getElementById('authModal').classList.add('hidden');}
+function submitAuth(){
+ const u=document.getElementById('username').value.trim(),p=document.getElementById('password').value;
+ const msg=document.getElementById('authMessage');if(!u||!p){msg.textContent='Enter a username and demo password.';return;}
+ let users=JSON.parse(localStorage.getItem('temmyUsers')||'{}');
+ if(authMode==='register'){if(users[u]){msg.textContent='That username already exists in this browser.';return;}users[u]=p;localStorage.setItem('temmyUsers',JSON.stringify(users));}
+ else if(users[u]!==p){msg.textContent='Username or password not found in this browser demo.';return;}
+ localStorage.setItem('temmyLoggedIn',u);closeAuth();updateAccount();
+}
+function updateAccount(){const u=localStorage.getItem('temmyLoggedIn');document.getElementById('accountState').innerHTML=u?'<p>Logged in as <b>'+esc(u)+'</b>.</p><button onclick="logout()">Log out</button>':'<p>You are browsing as a guest.</p><button class="primary" onclick="openAuth(\\'register\\')">Create account</button> <button onclick="openAuth(\\'login\\')">Log in</button>';}
+function logout(){localStorage.removeItem('temmyLoggedIn');updateAccount();}
+function demoPremium(){document.getElementById('premiumStatus').textContent='Premium preview enabled for this visit. Real payment and subscription features need a secure server and an approved payment provider.';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('year').textContent=new Date().getFullYear();updateAccount();
+const saved=localStorage.getItem('temmySaved');if(saved){try{current=JSON.parse(saved);render();}catch(e){}}
+</script>
+</body>
+</html>
